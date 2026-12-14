@@ -1,32 +1,16 @@
+[**◈ C1CAD4**](https://github.com/c1cad4)　/　`FIELD`　/　`RUST`
+
 # robotcyb-core
 
-> Контракты рабочих задач, дедлайны, Modbus и энергетическая политика.
+**Choose a power policy from a battery reading.**
 
-[![CI](https://github.com/c1cad4/robotcyb-core/actions/workflows/ci.yml/badge.svg)](https://github.com/c1cad4/robotcyb-core/actions/workflows/ci.yml)
+The demo sends 20% to `EnergyPolicy::from_battery_percent`. Compare the result with a full battery before wiring the policy to a device. The example operates entirely in memory.
 
-[Карта экосистемы](https://github.com/c1cad4/cybOS) · [Архитектура](docs/ECOSYSTEM.md) · [Интеграция в cybOS](https://github.com/c1cad4/CybOS-demo)
-
-## Назначение
-
-Контракты рабочих задач, дедлайны, Modbus и энергетическая политика. Этот репозиторий владеет своей областью; приложение и его UI остаются в `CybOS-demo`.
-
-## Начать работу
-
-Репозитории размещаются рядом в одной рабочей папке. Для полного окружения используйте `cybOS/tools/bootstrap.py` и `cybLaunch/launcher.py`; точные ревизии публикуются в lock-файлах интегратора.
-
-```bash
-cd robotcyb-core
-cargo test --locked -j 4
+```sh
+cargo test --locked
 cargo run --locked --example demo
 ```
 
-## Структура
+---
 
-- `src/` — публичная библиотека и её тесты.
-- `Cargo.lock` — воспроизводимые зависимости.
-- `examples/` — небольшой проверяемый пример; данные с меткой demo являются фикстурами.
-- `docs/ECOSYSTEM.md` — границы компонента и связи.
-
-## Визия
-
-[Исходная идея и план проекта](docs/VISION.md).
+[Demo](examples/demo.rs) · [Source](src/) · [Integration](docs/ECOSYSTEM.md) · [License](LICENSE)
